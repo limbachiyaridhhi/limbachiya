@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riddhi for Respaces — Enchanted Home Makeovers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-active">
+  <!-- Custom Golden Snitch Mouse Cursor (Replaces Default Arrow Pointer) -->
+  <div id="snitch-cursor" class="snitch-cursor" aria-hidden="true">
+    <span class="snitch-cursor-aura"></span>
+    <img src="assets/golden-snitch.png" alt="" class="snitch-cursor-img">
+  </div>
+  <div id="snitch-trail-layer" class="snitch-trail-layer" aria-hidden="true"></div>
+
+  <!-- Magical Floating Candlelight Dust Motes Overlay -->
+  <div class="ambient-motes" aria-hidden="true">
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+    <span class="mote"></span>
+  </div>
+
+  <!-- Castle Misty Zoom-Through Intro Overlay (Replaces Door Opening) -->
+  <div id="intro-overlay" class="intro-overlay castle-intro" aria-hidden="false">
+    <!-- Atmospheric Misty Teal Sky & Billowing Fog Clouds -->
+    <div class="castle-mist-sky" aria-hidden="true">
+      <div class="mist-cloud mist-cloud-1"></div>
+      <div class="mist-cloud mist-cloud-2"></div>
+      <div class="mist-cloud mist-cloud-3"></div>
+    </div>
+
+    <!-- Zooming Twilight Castle Image -->
+    <div class="castle-stage-wrap" aria-hidden="true">
+      <img
+        src="assets/hp-castle-arch.jpg"
+        alt=""
+        class="castle-zoom-img"
+      >
+      <div class="castle-amber-glow"></div>
+      <div class="castle-vignette"></div>
+    </div>
+
+    <!-- Parting Foreground Forest / Silhouette Curtains (Depth Framing) -->
+    <div class="castle-curtain castle-curtain-left" aria-hidden="true"></div>
+    <div class="castle-curtain castle-curtain-right" aria-hidden="true"></div>
+
+    <!-- Centered Glowing Brand Title Lockup -->
+    <div class="intro-lockup">
+      <div class="intro-emblem-wrap">
+        <img
+          src="assets/logo-emblem.png"
+          alt="Riddhi Respaces emblem"
+          class="intro-emblem"
+          width="88"
+          height="88"
+        >
+      </div>
+      <div class="intro-title">
+        <span class="intro-sans">RIDDHI</span><span class="intro-serif">for</span><span class="intro-sans">RESPACES</span>
+      </div>
+      <p class="intro-subtitle">THOUGHTFUL INTERIORS &middot; TIMELESS MAGIC</p>
+      <div class="intro-snitch-cue" aria-hidden="true">
+        <img src="assets/golden-snitch.png" alt="" class="intro-snitch-img">
+      </div>
+    </div>
+
+    <button type="button" id="skip-intro-btn" class="skip-intro-btn">
+      SKIP INTRO
+    </button>
+  </div>
+
+  <!-- Top Golden Scroll Progress Hairline -->
+  <div class="scroll-progress-bar" aria-hidden="true">
+    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- Floating Scroll-Effect Golden Snitch Ball Button (Replaces Scroll Arrow) -->
+  <button
+    type="button"
+    id="snitch-scroll-btn"
+    class="snitch-scroll-btn"
+    aria-label="Scroll down to explore Riddhi for Respaces"
+    title="Explore Riddhi for Respaces"
+  >
+    <svg class="snitch-progress-ring" viewBox="0 0 88 88" aria-hidden="true">
+      <circle class="ring-track" cx="44" cy="44" r="39" />
+      <circle id="snitch-ring-fill" class="ring-fill" cx="44" cy="44" r="39" />
+    </svg>
+    <span class="snitch-glow" aria-hidden="true"></span>
+    <span class="snitch-ball-wrap" id="snitch-ball-wrap">
+      <img
+        src="assets/golden-snitch.png"
+        alt="Golden Snitch scroll button"
+        class="snitch-ball-img"
+      >
+    </span>
+    <span class="snitch-tooltip" id="snitch-tooltip">EXPLORE</span>
+  </button>
+
+  <div class="page-shell">
+    <!-- Hero & Header Surface -->
+    <section class="hero-band">
+      <header class="site-header" id="site-header">
+        <a href="#top" class="brand" aria-label="Riddhi for Respaces home">
+          <span class="brand-emblem-wrap">
+            <img
+              src="assets/logo-emblem.png"
+              alt="Riddhi Respaces emblem"
+              class="brand-emblem"
+              width="44"
+              height="44"
+            >
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-name">Riddhi</span>
+            <span class="brand-sub">RESPACES</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#studio" class="nav-link">Studio</a>
+          <a href="#spaces" class="nav-link">Spaces</a>
+          <a href="#our-story" class="nav-link">Our story</a>
+        </nav>
+
+        <a href="#contact" class="header-cta">
+          <span class="header-cta-label">Get in touch</span>
+          <span class="cta-snitch-badge" aria-hidden="true">
+            <img
+              src="assets/golden-snitch.png"
+              alt=""
+              class="cta-snitch-icon"
+            >
+          </span>
+        </a>
+      </header>
+
+      <main id="top">
+        <div class="hero-intro" id="hero-intro">
+          <h1 class="display-title">
+            <span class="display-sans">RIDDHI</span><span class="display-serif">for</span><span class="display-sans">RESPACES</span>
+          </h1>
+
+          <div class="hero-subheadings">
+            <p class="subheading subheading-left">
+              AFFORDABLE INTERIORS,<br>
+              OBJECTS &amp; ATMOSPHERE
+            </p>
+            <p class="subheading subheading-right">
+              DESIGNED THOUGHTFULLY,<br>
+              LIVED BEAUTIFULLY
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-media-frame">
+          <figure class="hero-figure" id="hero-figure">
+            <img
+              src="assets/hero-interior.png"
+              alt="Sunlit living and dining room with walnut dining furniture, brass pendant light, slate-green sofa, patterned rug, and sheer balcony curtains"
+              class="hero-image"
+              id="hero-zoom-img"
+            >
+            <div class="hero-fog-left" id="hero-fog-left" aria-hidden="true"></div>
+            <div class="hero-fog-right" id="hero-fog-right" aria-hidden="true"></div>
+            <div class="hero-scrim" aria-hidden="true"></div>
+
+            <figcaption class="hero-overlay" id="hero-overlay">
+              <p class="hero-caption">
+                Beautiful homes shaped around your life, your personality and your budget&mdash;with a quiet touch of timeless wonder.
+              </p>
+
+              <a href="#spaces" class="hero-spaces-link">
+                <span>Discover our spaces</span>
+                <img
+                  src="assets/golden-snitch.png"
+                  alt=""
+                  class="inline-snitch-icon"
+                  aria-hidden="true"
+                >
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </main>
+    </section>
+
+    <!-- 01 / Studio Section (With Video-Style Glowing Amber Spotlight Zoom) -->
+    <section id="studio" class="editorial-section studio-section">
+      <div class="section-container">
+        <div class="section-header-row scrub-reveal">
+          <span class="section-eyebrow">01 / Studio</span>
+          <h2 class="section-statement">
+            Warm, lived-in homes crafted without luxury markups.
+          </h2>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-copy-col scrub-reveal">
+            <p class="editorial-lead">
+              We transform everyday apartments and lived-in rooms through thoughtful space planning, tactile natural materials, and carefully sourced objects&mdash;working with what you already love while introducing warmth, magic, and quiet clarity.
+            </p>
+
+            <ul class="pillar-list">
+              <li class="pillar-item scrub-reveal">
+                <div class="pillar-title-row">
+                  <span class="pillar-index">01</span>
+                  <h3 class="pillar-title">Spatial Curation</h3>
+                </div>
+                <p class="pillar-desc">
+                  Reimagining light, circulation, and furniture placement first so your home breathes effortlessly before a single new piece arrives.
+                </p>
+              </li>
+
+              <li class="pillar-item scrub-reveal">
+                <div class="pillar-title-row">
+                  <span class="pillar-index">02</span>
+                  <h3 class="pillar-title">Honest Materiality</h3>
+                </div>
+                <p class="pillar-desc">
+                  Solid walnut tones, breathable cotton and linen upholstery, limewash textures, handmade ceramics, and aged brass accents that age gracefully.
+                </p>
+              </li>
+
+              <li class="pillar-item scrub-reveal">
+                <div class="pillar-title-row">
+                  <span class="pillar-index">03</span>
+                  <h3 class="pillar-title">Accessible Budgets</h3>
+                </div>
+                <p class="pillar-desc">
+                  Clear, transparent pricing and phased room makeovers designed for real timelines, real rentals, and real family life.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="studio-media-col scrub-reveal">
+            <div class="studio-spotlight-aura" id="studio-aura" aria-hidden="true"></div>
+            <div class="studio-image-wrap">
+              <img
+                src="assets/studio-materials.jpg"
+                alt="Curated interior material palette featuring walnut timber, brushed brass pendant hardware, sage and terracotta woven swatches, and handmade ceramic vessel"
+                class="studio-image"
+                loading="lazy"
+                id="studio-zoom-img"
+              >
+            </div>
+            <figcaption class="media-caption">
+              <span>MATERIAL PALETTE &mdash; WALNUT, BRUSHED BRASS &amp; HANDWOVEN LINEN</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Spaces Showcase (Staggered Depth-Zoom Scroll Choreography) -->
+    <section id="spaces" class="editorial-section spaces-section">
+      <div class="section-container">
+        <div class="section-divider" role="separator"></div>
+
+        <div class="spaces-header scrub-reveal">
+          <div>
+            <span class="section-eyebrow">02 / Spaces</span>
+            <h2 class="section-heading-serif">Selected Makeovers</h2>
+          </div>
+          <p class="spaces-intro-note">
+            Intimate residential projects designed around morning light, heirloom pieces, and calm everyday rituals.
+          </p>
+        </div>
+
+        <div class="spaces-grid">
+          <article class="space-card scrub-card" data-depth="0.04">
+            <div class="space-media-wrap">
+              <img
+                src="assets/hero-interior.png"
+                alt="Open-plan living and dining room makeover with walnut table, slate sofa, and patterned rug"
+                class="space-image space-image-living"
+                loading="lazy"
+              >
+            </div>
+            <div class="space-meta">
+              <span class="space-tag">Living &amp; Dining &middot; 4 Weeks</span>
+              <div class="space-title-row">
+                <h3 class="space-title">The Sunlit Terrace Flat</h3>
+                <img
+                  src="assets/golden-snitch.png"
+                  alt=""
+                  class="card-snitch-icon"
+                  aria-hidden="true"
+                >
+              </div>
+              <p class="space-summary">
+                Limewashed walls, custom walnut dining, and woven kilim warmth opening onto a leafy city balcony.
+              </p>
+            </div>
+          </article>
+
+          <article class="space-card scrub-card" data-depth="0.08">
+            <div class="space-media-wrap">
+              <img
+                src="assets/space-alcove.jpg"
+                alt="Quiet reading alcove with cane-and-walnut armchair, brass floor lamp, and trailing indoor plant"
+                class="space-image"
+                loading="lazy"
+              >
+            </div>
+            <div class="space-meta">
+              <span class="space-tag">Reading Alcove &middot; 2 Weeks</span>
+              <div class="space-title-row">
+                <h3 class="space-title">A Quiet Corner Study</h3>
+                <img
+                  src="assets/golden-snitch.png"
+                  alt=""
+                  class="card-snitch-icon"
+                  aria-hidden="true"
+                >
+              </div>
+              <p class="space-summary">
+                An underused window bay transformed with a cane armchair, floating timber shelf, and warm brass task lighting.
+              </p>
+            </div>
+          </article>
+
+          <article class="space-card scrub-card" data-depth="0.12">
+            <div class="space-media-wrap">
+              <img
+                src="assets/space-bedroom.jpg"
+                alt="Calm bedroom suite with walnut bed frame, terracotta and sage linen pillows, and botanical prints"
+                class="space-image"
+                loading="lazy"
+              >
+            </div>
+            <div class="space-meta">
+              <span class="space-tag">Primary Bedroom &middot; 3 Weeks</span>
+              <div class="space-title-row">
+                <h3 class="space-title">Earth-Toned Sanctuary</h3>
+                <img
+                  src="assets/golden-snitch.png"
+                  alt=""
+                  class="card-snitch-icon"
+                  aria-hidden="true"
+                >
+              </div>
+              <p class="space-summary">
+                Restful oatmeal and terracotta linens layered with botanical prints, jute weave, and soft morning drapery.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Our Story & Process -->
+    <section id="our-story" class="editorial-section story-section">
+      <div class="section-container">
+        <div class="section-divider" role="separator"></div>
+
+        <div class="story-layout">
+          <div class="story-left scrub-reveal">
+            <span class="section-eyebrow">03 / Our Story</span>
+            <blockquote class="story-quote">
+              &ldquo;Every home already holds half of its soul. Our work is simply to edit, soften, and bring it into focus.&rdquo;
+            </blockquote>
+            <p class="story-attribution">&mdash; Riddhi, Founder &amp; Spatial Stylist</p>
+          </div>
+
+          <div class="story-right scrub-reveal">
+            <p class="editorial-body">
+              Riddhi for Respaces began with a simple belief: thoughtful, atmospheric interiors shouldn&rsquo;t belong exclusively to magazine budgets. Whether refreshing a rented apartment or reworking a family home from top to bottom, we pair architectural restraint with accessible local craftsmanship&mdash;turning ordinary rooms into grounded, enchanted retreats.
+            </p>
+
+            <div class="process-grid">
+              <div class="process-step scrub-reveal">
+                <span class="process-num">Step 01</span>
+                <h3 class="process-name">Walkthrough &amp; Brief</h3>
+                <p class="process-text">We understand how you live, what stays, and set a clear, realistic budget from day one.</p>
+              </div>
+              <div class="process-step scrub-reveal">
+                <span class="process-num">Step 02</span>
+                <h3 class="process-name">Mood &amp; Sourcing</h3>
+                <p class="process-text">Tailored color palettes, furniture layouts, and curated object lists sourced locally and thoughtfully.</p>
+              </div>
+              <div class="process-step scrub-reveal">
+                <span class="process-num">Step 03</span>
+                <h3 class="process-name">Styling &amp; Handover</h3>
+                <p class="process-text">Lighting, textiles, greenery, and art placed with care so your home feels complete immediately.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Why Respaces (Arched Portal Zoom Showcase) -->
+    <section id="why-respaces" class="why-band">
+      <div class="section-container">
+        <div class="why-grid">
+          <div class="why-arch-wrap" id="why-arch-wrap">
+            <div class="why-arch-frame">
+              <img
+                src="assets/hero-interior.png"
+                alt="Warm sunlit living and dining space with walnut table, brass pendant light, and patterned rug"
+                class="why-arch-image"
+                loading="lazy"
+                id="why-arch-zoom-img"
+              >
+            </div>
+            <div class="why-badge" id="why-badge" aria-label="Designed for real life">
+              <span>DESIGNED<br>FOR REAL<br>LIFE</span>
+            </div>
+          </div>
+
+          <div class="why-copy-col scrub-reveal">
+            <span class="why-eyebrow">WHY RESPACES</span>
+            <h2 class="why-heading">
+              <span class="why-heading-sans">Your home.</span>
+              <span class="why-heading-sans">Your rhythm.</span>
+              <span class="why-heading-italic">Your budget.</span>
+            </h2>
+            <p class="why-body">
+              No intimidating rules, no pressure to replace everything. Just honest guidance and creative solutions built around you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Dark Emerald CTA & Footer -->
+    <section id="contact" class="forest-band">
+      <div class="section-container">
+        <div class="forest-cta-row scrub-reveal">
+          <div class="forest-cta-copy">
+            <span class="forest-eyebrow">LET&rsquo;S RESHAPE YOUR SPACE</span>
+            <h2 class="forest-heading">
+              <span class="forest-heading-sans">Ready to feel</span>
+              <span class="forest-heading-italic">at home?</span>
+            </h2>
+          </div>
+
+          <a href="mailto:hello@riddhirespaces.com?subject=Home%20Makeover%20Inquiry" class="conversation-circle" aria-label="Start a conversation">
+            <img
+              src="assets/golden-snitch.png"
+              alt=""
+              class="cta-circle-snitch"
+              aria-hidden="true"
+            >
+            <span>Start a<br>conversation</span>
+          </a>
+        </div>
+
+        <footer class="forest-footer">
+          <a href="#top" class="forest-brand">
+            <span class="forest-emblem-wrap">
+              <img
+                src="assets/logo-emblem.png"
+                alt="Riddhi ReSpaces emblem"
+                class="brand-emblem"
+                width="30"
+                height="30"
+              >
+            </span>
+            <span class="forest-brand-name">Riddhi ReSpaces</span>
+          </a>
+
+          <p class="forest-tagline">Affordable interiors. Thoughtfully yours.</p>
+
+          <p class="forest-copy">&copy; 2026 Riddhi ReSpaces</p>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+      const lerp = function (a, b, t) { return a + (b - a) * t; };
+      const easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+      const body = document.body;
+      const overlay = document.getElementById('intro-overlay');
+      const skipBtn = document.getElementById('skip-intro-btn');
+      const header = document.getElementById('site-header');
+      const progressFill = document.getElementById('scroll-progress-fill');
+      const snitchBtn = document.getElementById('snitch-scroll-btn');
+      const snitchBallWrap = document.getElementById('snitch-ball-wrap');
+      const snitchRingFill = document.getElementById('snitch-ring-fill');
+      const snitchTooltip = document.getElementById('snitch-tooltip');
+
+      // Scroll-scrubbed choreography elements (matching the 2nd video's zoom/depth feel)
+      const heroIntro = document.getElementById('hero-intro');
+      const heroZoomImg = document.getElementById('hero-zoom-img');
+      const heroFogLeft = document.getElementById('hero-fog-left');
+      const heroFogRight = document.getElementById('hero-fog-right');
+      const heroOverlay = document.getElementById('hero-overlay');
+      const studioZoomImg = document.getElementById('studio-zoom-img');
+      const studioAura = document.getElementById('studio-aura');
+      const whyArchWrap = document.getElementById('why-arch-wrap');
+      const whyArchZoomImg = document.getElementById('why-arch-zoom-img');
+      const whyBadge = document.getElementById('why-badge');
+      const scrubCards = document.querySelectorAll('.scrub-card');
+      const scrubReveals = document.querySelectorAll('.scrub-reveal');
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* --------------------------------------------------------------------
+         1. Castle Misty Zoom-Through Intro (Replaces Door Opening)
+         -------------------------------------------------------------------- */
+      let introFinished = false;
+      let introTimer = null;
+
+      function finishIntro(immediate) {
+        if (introFinished) return;
+        introFinished = true;
+        if (introTimer) window.clearTimeout(introTimer);
+        body.classList.remove('intro-active');
+        body.classList.add('hero-revealed');
+        if (overlay) {
+          overlay.setAttribute('aria-hidden', 'true');
+          if (immediate) {
+            overlay.classList.add('is-done');
+          } else {
+            overlay.classList.add('is-leaving');
+            window.setTimeout(function () {
+              overlay.classList.add('is-done');
+            }, 1150);
+          }
+        }
+      }
+
+      if (prefersReducedMotion || !overlay) {
+        finishIntro(true);
+      } else {
+        introTimer = window.setTimeout(function () {
+          finishIntro(false);
+        }, 5100);
+
+        if (skipBtn) {
+          skipBtn.addEventListener('click', function () {
+            finishIntro(false);
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         2. Continuous Scroll Choreography (Castle-Video Depth Zoom & Reveals)
+         -------------------------------------------------------------------- */
+      const ringRadius = 39;
+      const ringCircumference = 2 * Math.PI * ringRadius;
+      if (snitchRingFill) {
+        snitchRingFill.style.strokeDasharray = ringCircumference;
+        snitchRingFill.style.strokeDashoffset = ringCircumference;
+      }
+
+      let lastScrollY = window.scrollY || 0;
+      let flutterTimeout = null;
+      let rafPending = false;
+
+      // Normalized visibility progress of any element across the viewport (0 = entering bottom, 1 = leaving top)
+      function viewportProgress(el) {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        return clamp01((vh - rect.top) / (vh + rect.height));
+      }
+
+      function updateOnScroll() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const vh = window.innerHeight || 800;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        const totalProgress = clamp01(scrollY / maxScroll);
+        const velocity = scrollY - lastScrollY;
+        lastScrollY = scrollY;
+
+        // Top hairline progress & sticky frosted header
+        if (progressFill) {
+          progressFill.style.transform = 'scaleX(' + totalProgress.toFixed(4) + ')';
+        }
+        if (header) {
+          header.classList.toggle('is-scrolled', scrollY > 60);
+        }
+
+        // Golden Snitch scroll ball progress ring + tilt + dynamic wing flutter
+        if (snitchRingFill) {
+          snitchRingFill.style.strokeDashoffset = (ringCircumference * (1 - totalProgress)).toFixed(2);
+        }
+        if (snitchBtn && snitchBallWrap) {
+          const clampedTilt = Math.max(-20, Math.min(20, velocity * 0.48));
+          const verticalLift = Math.sin(totalProgress * Math.PI * 8) * 2.8;
+          snitchBallWrap.style.transform =
+            'translateY(' + verticalLift.toFixed(1) + 'px) rotate(' + clampedTilt.toFixed(1) + 'deg)';
+
+          const atBottomZone = scrollY > 260;
+          snitchBtn.classList.toggle('is-scrolled', atBottomZone);
+          if (snitchTooltip) {
+            snitchTooltip.textContent = atBottomZone ? 'BACK TO TOP' : 'EXPLORE';
+          }
+
+          if (Math.abs(velocity) > 1.8) {
+            snitchBtn.classList.add('is-flying');
+            if (flutterTimeout) window.clearTimeout(flutterTimeout);
+            flutterTimeout = window.setTimeout(function () {
+              snitchBtn.classList.remove('is-flying');
+              snitchBallWrap.style.transform = 'translateY(0px) rotate(0deg)';
+            }, 220);
+          }
+        }
+
+        if (prefersReducedMotion) {
+          scrubReveals.forEach(function (el) {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          });
+          rafPending = false;
+          return;
+        }
+
+        // Hero title subtle scale-up & fade as you zoom into the room
+        if (heroIntro) {
+          const hp = clamp01(scrollY / (vh * 0.72));
+          heroIntro.style.transform =
+            'translate3d(0, ' + lerp(0, -34, hp).toFixed(1) + 'px, 0) scale(' + lerp(1, 1.06, hp).toFixed(3) + ')';
+          heroIntro.style.opacity = (1 - hp * 0.35).toFixed(3);
+        }
+
+        // Hero image parting fog & cinematic zoom-in (like castle zoom in 2nd video!)
+        if (heroZoomImg) {
+          const figRect = heroZoomImg.parentElement.getBoundingClientRect();
+          const hp = clamp01((vh - figRect.top) / (vh + figRect.height));
+          const zoom = lerp(1.02, 1.2, hp);
+          const driftY = lerp(-18, 36, hp);
+          heroZoomImg.style.transform =
+            'translate3d(0, ' + driftY.toFixed(1) + 'px, 0) scale(' + zoom.toFixed(3) + ')';
+
+          // Parting side depth mist curtains
+          const partT = clamp01((hp - 0.12) / 0.55);
+          if (heroFogLeft) {
+            heroFogLeft.style.transform = 'translateX(' + lerp(0, -100, easeOut(partT)).toFixed(1) + '%)';
+            heroFogLeft.style.opacity = lerp(0.85, 0, partT).toFixed(3);
+          }
+          if (heroFogRight) {
+            heroFogRight.style.transform = 'translateX(' + lerp(0, 100, easeOut(partT)).toFixed(1) + '%)';
+            heroFogRight.style.opacity = lerp(0.85, 0, partT).toFixed(3);
+          }
+          if (heroOverlay) {
+            heroOverlay.style.transform = 'translateY(' + lerp(16, -8, partT).toFixed(1) + 'px)';
+          }
+        }
+
+        // Studio glowing amber pedestal zoom & aura pulse (like glowing stone in 2nd video!)
+        if (studioZoomImg) {
+          const sp = viewportProgress(studioZoomImg);
+          const sZoom = lerp(1.0, 1.13, sp);
+          const sY = lerp(24, -22, sp);
+          studioZoomImg.style.transform = 'translate3d(0, ' + sY.toFixed(1) + 'px, 0) scale(' + sZoom.toFixed(3) + ')';
+          if (studioAura) {
+            const pulse = Math.sin(sp * Math.PI);
+            studioAura.style.opacity = lerp(0.25, 0.9, pulse).toFixed(3);
+            studioAura.style.transform = 'scale(' + lerp(0.85, 1.2, pulse).toFixed(3) + ')';
+          }
+        }
+
+        // Spaces cards staggered depth zoom & lift on scroll
+        scrubCards.forEach(function (card) {
+          const cp = viewportProgress(card);
+          const depth = parseFloat(card.getAttribute('data-depth')) || 0.06;
+          const enterT = easeOut(clamp01(cp / 0.36));
+          const drift = lerp(44 * (1 + depth * 4), -26 * (1 + depth * 2), cp);
+          const scale = lerp(0.94, 1.0, enterT);
+          card.style.opacity = clamp01(0.15 + enterT * 1.1).toFixed(3);
+          card.style.transform = 'translate3d(0, ' + drift.toFixed(1) + 'px, 0) scale(' + scale.toFixed(3) + ')';
+
+          const img = card.querySelector('.space-image');
+          if (img) {
+            img.style.transform = 'scale(' + lerp(1.12, 1.0, cp).toFixed(3) + ')';
+          }
+        });
+
+        // Why Respaces arched portal zoom-in + rotating brass seal
+        if (whyArchWrap && whyArchZoomImg) {
+          const wp = viewportProgress(whyArchWrap);
+          const wEnter = easeOut(clamp01(wp / 0.4));
+          whyArchWrap.style.transform =
+            'translate3d(0, ' + lerp(36, -18, wp).toFixed(1) + 'px, 0) scale(' + lerp(0.91, 1.03, wEnter).toFixed(3) + ')';
+          whyArchZoomImg.style.transform = 'scale(' + lerp(1.18, 1.02, wp).toFixed(3) + ')';
+          if (whyBadge) {
+            whyBadge.style.transform = 'rotate(' + lerp(-24, 118, wp).toFixed(1) + 'deg)';
+          }
+        }
+
+        // Smooth scrubbed reveals (rewinds cleanly when scrolling up!)
+        scrubReveals.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          const t = easeOut(clamp01((vh - rect.top + 20) / (vh * 0.42)));
+          el.style.opacity = clamp01(t).toFixed(3);
+          el.style.transform = 'translate3d(0, ' + lerp(32, 0, t).toFixed(1) + 'px, 0)';
+        });
+
+        rafPending = false;
+      }
+
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!rafPending) {
+            window.requestAnimationFrame(updateOnScroll);
+            rafPending = true;
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', updateOnScroll);
+
+      // Golden Snitch Click Action
+      if (snitchBtn) {
+        snitchBtn.addEventListener('click', function () {
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          snitchBtn.classList.add('is-flying');
+          window.setTimeout(function () {
+            snitchBtn.classList.remove('is-flying');
+          }, 900);
+
+          if (scrollY > 260) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const target = document.getElementById('studio');
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      }
+
+      updateOnScroll();
+
+      /* --------------------------------------------------------------------
+         3. Custom Golden Snitch Mouse Cursor (Replaces Default Arrow Pointer)
+         -------------------------------------------------------------------- */
+      const hasFinePointer =
+        window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const snitchCursor = document.getElementById('snitch-cursor');
+      const trailLayer = document.getElementById('snitch-trail-layer');
+
+      if (hasFinePointer && snitchCursor && !prefersReducedMotion) {
+        document.documentElement.classList.add('has-snitch-cursor');
+
+        let mouseX = -100;
+        let mouseY = -100;
+        let curX = -100;
+        let curY = -100;
+        let lastMoveX = -100;
+        let lastMoveY = -100;
+        let visible = false;
+        let flyingTimer = null;
+        let lastSparkTime = 0;
+
+        function spawnSpark(x, y, isBurst) {
+          if (!trailLayer) return;
+          const dot = document.createElement('span');
+          dot.className = isBurst ? 'snitch-spark is-burst' : 'snitch-spark';
+          const size = isBurst ? (4 + Math.random() * 4) : (2.5 + Math.random() * 3);
+          const ox = (Math.random() - 0.5) * (isBurst ? 36 : 12);
+          const oy = (Math.random() - 0.5) * (isBurst ? 36 : 12);
+          dot.style.width = size + 'px';
+          dot.style.height = size + 'px';
+          dot.style.left = (x + ox) + 'px';
+          dot.style.top = (y + oy) + 'px';
+          trailLayer.appendChild(dot);
+          window.setTimeout(function () {
+            if (dot.parentNode) dot.parentNode.removeChild(dot);
+          }, isBurst ? 560 : 480);
+        }
+
+        function showCursor() {
+          if (!visible) {
+            visible = true;
+            snitchCursor.classList.add('is-visible');
+          }
+        }
+
+        window.addEventListener(
+          'mousemove',
+          function (e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!visible) {
+              curX = mouseX;
+              curY = mouseY;
+              showCursor();
+            }
+
+            const dx = mouseX - lastMoveX;
+            const dy = mouseY - lastMoveY;
+            const speed = Math.hypot(dx, dy);
+            lastMoveX = mouseX;
+            lastMoveY = mouseY;
+
+            const tilt = Math.max(-24, Math.min(24, dx * 0.75));
+            snitchCursor.style.setProperty('--snitch-tilt', tilt.toFixed(1) + 'deg');
+
+            if (speed > 2) {
+              snitchCursor.classList.add('is-moving');
+              if (flyingTimer) window.clearTimeout(flyingTimer);
+              flyingTimer = window.setTimeout(function () {
+                snitchCursor.classList.remove('is-moving');
+                snitchCursor.style.setProperty('--snitch-tilt', '0deg');
+              }, 180);
+            }
+
+            const now = performance.now();
+            if (speed > 4 && now - lastSparkTime > 38) {
+              lastSparkTime = now;
+              spawnSpark(mouseX, mouseY + 3, false);
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('mouseleave', function () {
+          visible = false;
+          snitchCursor.classList.remove('is-visible');
+        });
+
+        document.addEventListener('mouseenter', function () {
+          showCursor();
+        });
+
+        // Hover state when over clickable controls
+        document.addEventListener(
+          'mouseover',
+          function (e) {
+            const interactive = e.target && e.target.closest && e.target.closest('a, button, [role="button"]');
+            snitchCursor.classList.toggle('is-hovering', Boolean(interactive));
+          },
+          { passive: true }
+        );
+
+        // Golden sparkle burst on click
+        document.addEventListener(
+          'mousedown',
+          function () {
+            snitchCursor.classList.add('is-clicking');
+            for (let i = 0; i < 6; i++) {
+              spawnSpark(mouseX, mouseY + 2, true);
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener(
+          'mouseup',
+          function () {
+            snitchCursor.classList.remove('is-clicking');
+          },
+          { passive: true }
+        );
+
+        // Also flutter faster while scrolling!
+        let scrollCursorTimer = null;
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!visible) return;
+            snitchCursor.classList.add('is-moving');
+            spawnSpark(curX, curY + 4, false);
+            if (scrollCursorTimer) window.clearTimeout(scrollCursorTimer);
+            scrollCursorTimer = window.setTimeout(function () {
+              snitchCursor.classList.remove('is-moving');
+            }, 220);
+          },
+          { passive: true }
+        );
+
+        // Smooth 60fps cursor tracking loop
+        function renderCursor() {
+          curX += (mouseX - curX) * 0.38;
+          curY += (mouseY - curY) * 0.38;
+          snitchCursor.style.transform =
+            'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
+          window.requestAnimationFrame(renderCursor);
+        }
+        window.requestAnimationFrame(renderCursor);
+      }
+    })();
+  </script>
+</body>
+</html>
