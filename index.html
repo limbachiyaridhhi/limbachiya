@@ -890,6 +890,107 @@
           window.requestAnimationFrame(renderCursor);
         }
         window.requestAnimationFrame(renderCursor);
+      } else if (snitchCursor && !prefersReducedMotion) {
+        /* ------------------------------------------------------------------
+           4. Touch Screen Golden Snitch Effect (Phones / Tablets ONLY)
+           Desktop cursor logic above stays 100% unchanged.
+           ------------------------------------------------------------------ */
+        let touchX = 0;
+        let touchY = 0;
+        let lastTouchX = 0;
+        let lastTouchSpark = 0;
+        let touchHideTimer = null;
+
+        function spawnTouchSpark(x, y, isBurst) {
+          if (!trailLayer) return;
+          const dot = document.createElement('span');
+          dot.className = isBurst ? 'snitch-spark is-burst' : 'snitch-spark';
+          const size = isBurst ? (4.5 + Math.random() * 4.5) : (3 + Math.random() * 3);
+          const ox = (Math.random() - 0.5) * (isBurst ? 44 : 18);
+          const oy = (Math.random() - 0.5) * (isBurst ? 44 : 18);
+          dot.style.width = size + 'px';
+          dot.style.height = size + 'px';
+          dot.style.left = (x + ox) + 'px';
+          dot.style.top = (y + oy) + 'px';
+          trailLayer.appendChild(dot);
+          window.setTimeout(function () {
+            if (dot.parentNode) dot.parentNode.removeChild(dot);
+          }, isBurst ? 560 : 480);
+        }
+
+        function spawnTouchRipple(x, y) {
+          if (!trailLayer) return;
+          const ring = document.createElement('span');
+          ring.className = 'snitch-touch-ripple';
+          ring.style.left = x + 'px';
+          ring.style.top = y + 'px';
+          trailLayer.appendChild(ring);
+          window.setTimeout(function () {
+            if (ring.parentNode) ring.parentNode.removeChild(ring);
+          }, 640);
+        }
+
+        function moveTouchSnitch(x, y, dx) {
+          const tilt = Math.max(-24, Math.min(24, dx * 0.8));
+          snitchCursor.style.setProperty('--snitch-tilt', tilt.toFixed(1) + 'deg');
+          snitchCursor.style.transform =
+            'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
+          snitchCursor.classList.add('is-touch-active', 'is-moving');
+        }
+
+        function scheduleHide(delayMs) {
+          if (touchHideTimer) window.clearTimeout(touchHideTimer);
+          touchHideTimer = window.setTimeout(function () {
+            snitchCursor.classList.remove('is-touch-active', 'is-moving');
+            snitchCursor.style.setProperty('--snitch-tilt', '0deg');
+          }, delayMs);
+        }
+
+        window.addEventListener(
+          'touchstart',
+          function (e) {
+            if (!e.touches || !e.touches.length) return;
+            const t = e.touches[0];
+            touchX = t.clientX;
+            touchY = t.clientY;
+            lastTouchX = touchX;
+            moveTouchSnitch(touchX, touchY, 0);
+            spawnTouchRipple(touchX, touchY);
+            for (let i = 0; i < 6; i++) {
+              spawnTouchSpark(touchX, touchY, true);
+            }
+            scheduleHide(680);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchmove',
+          function (e) {
+            if (!e.touches || !e.touches.length) return;
+            const t = e.touches[0];
+            touchX = t.clientX;
+            touchY = t.clientY;
+            const dx = touchX - lastTouchX;
+            lastTouchX = touchX;
+            moveTouchSnitch(touchX, touchY, dx);
+
+            const now = performance.now();
+            if (now - lastTouchSpark > 36) {
+              lastTouchSpark = now;
+              spawnTouchSpark(touchX, touchY + 2, false);
+            }
+            if (touchHideTimer) window.clearTimeout(touchHideTimer);
+          },
+          { passive: true }
+        );
+
+        function onTouchFinish() {
+          scheduleHide(480);
+        }
+
+        window.addEventListener('touchend', onTouchFinish, { passive: true });
+        window.addEventListener('touchcancel', onTouchFinish, { passive: true });
       }
     })();
   </script>

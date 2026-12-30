@@ -201,10 +201,42 @@ body.intro-active {
 }
 
 @media (hover: none), (pointer: coarse) {
-  .snitch-cursor,
-  .snitch-trail-layer {
-    display: none !important;
+  .snitch-cursor {
+    opacity: 0;
+    transition: opacity 0.28s ease;
   }
+
+  .snitch-cursor.is-touch-active {
+    opacity: 1;
+  }
+
+  .snitch-cursor .snitch-cursor-img {
+    width: 58px;
+    animation: cursorSnitchFast 0.12s ease-in-out infinite alternate;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 18px rgba(243, 213, 112, 0.88));
+  }
+
+  .snitch-cursor .snitch-cursor-aura {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0.92;
+  }
+}
+
+.snitch-touch-ripple {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 213, 112, 0.9);
+  box-shadow: 0 0 14px rgba(243, 213, 112, 0.65);
+  transform: translate(-50%, -50%) scale(0.4);
+  pointer-events: none;
+  animation: snitchTouchRipple 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes snitchTouchRipple {
+  0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0;    transform: translate(-50%, -50%) scale(3.6); }
 }
 
 /* --------------------------------------------------------------------------
@@ -1780,7 +1812,25 @@ body.hero-revealed .snitch-scroll-btn {
 
 @media (max-width: 640px) {
   .intro-title {
-    white-space: normal;
+    white-space: nowrap;
+    font-size: clamp(1.5rem, 7.6vw, 2.3rem);
+    line-height: 1.12;
+  }
+
+  .intro-sans {
+    letter-spacing: 0.01em;
+  }
+
+  .intro-serif {
+    margin: 0 0.14em 0 0.1em;
+    letter-spacing: 0;
+  }
+
+  .intro-subtitle {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    padding: 0 12px;
   }
 
   .castle-curtain {
@@ -1794,9 +1844,23 @@ body.hero-revealed .snitch-scroll-btn {
 
   .site-header {
     grid-template-columns: 1fr auto;
-    gap: 12px;
-    padding: 14px 16px;
+    gap: 10px 12px;
+    padding: 12px 16px;
     height: auto;
+  }
+
+  .header-cta {
+    font-size: 12.5px;
+    gap: 8px;
+  }
+
+  .cta-snitch-badge {
+    width: 44px;
+    height: 38px;
+  }
+
+  .cta-snitch-icon {
+    width: 36px;
   }
 
   .section-container {
@@ -1808,42 +1872,153 @@ body.hero-revealed .snitch-scroll-btn {
     grid-column: 1 / -1;
     order: 3;
     justify-content: flex-start;
+    gap: 22px;
     padding-top: 8px;
     border-top: 1px solid rgba(207, 184, 152, 0.55);
   }
 
   .hero-intro {
-    padding: 20px 12px 14px;
+    padding: 20px 12px 16px;
   }
 
   .display-title {
-    white-space: normal;
+    white-space: nowrap;
+    font-size: clamp(1.6rem, 8.3vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .display-sans {
+    letter-spacing: -0.02em;
+  }
+
+  .display-serif {
+    font-size: 0.78em;
+    margin: 0 0.14em 0 0.1em;
+    letter-spacing: 0;
   }
 
   .hero-subheadings {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    margin-top: 24px;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .subheading {
+    font-size: 0.92rem;
+    line-height: 1.32;
+    letter-spacing: 0.01em;
   }
 
   .subheading-right {
     text-align: left;
   }
 
+  .hero-scrim {
+    height: 48%;
+    background: linear-gradient(
+      to top,
+      rgba(16, 9, 6, 0.82) 0%,
+      rgba(16, 9, 6, 0.44) 55%,
+      rgba(16, 9, 6, 0) 100%
+    );
+  }
+
   .hero-overlay {
     flex-direction: column;
     align-items: flex-start;
-    padding: 18px;
+    padding: 20px 80px 22px 16px;
+    gap: 12px;
+  }
+
+  .hero-caption {
+    font-size: 12.5px;
+    line-height: 1.48;
+    max-width: 100%;
+  }
+
+  .hero-spaces-link {
+    font-size: 12.5px;
+    gap: 8px;
+    padding-bottom: 5px;
+  }
+
+  .studio-section {
+    padding: 52px 0 60px;
+  }
+
+  .section-statement {
+    font-size: clamp(1.55rem, 6.8vw, 2.1rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .section-heading-serif {
+    font-size: clamp(1.6rem, 6.8vw, 2.2rem);
+    line-height: 1.2;
+  }
+
+  .editorial-lead,
+  .editorial-body {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .pillar-title-row {
+    gap: 10px;
+  }
+
+  .pillar-desc {
+    padding-left: 0;
+    margin-top: 4px;
+    line-height: 1.58;
+  }
+
+  .spaces-header {
+    padding-top: 48px;
+    margin-bottom: 32px;
     gap: 14px;
   }
 
+  .space-title {
+    font-size: 20px;
+    line-height: 1.28;
+  }
+
+  .space-summary {
+    line-height: 1.55;
+  }
+
+  .story-layout {
+    padding-top: 48px;
+    gap: 32px;
+  }
+
+  .story-quote {
+    font-size: clamp(1.3rem, 5.5vw, 1.75rem);
+    line-height: 1.38;
+  }
+
   .why-badge {
-    right: 10px;
-    bottom: -18px;
-    width: 96px;
-    height: 96px;
-    font-size: 8px;
+    right: 8px;
+    bottom: -16px;
+    width: 88px;
+    height: 88px;
+    font-size: 7.5px;
+  }
+
+  .why-copy-col {
+    padding-top: 14px;
+  }
+
+  .why-heading {
+    font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .forest-heading {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+    line-height: 1.08;
   }
 
   .forest-cta-row {
@@ -1860,6 +2035,27 @@ body.hero-revealed .snitch-scroll-btn {
   .spaces-grid,
   .process-grid {
     grid-template-columns: 1fr;
+  }
+
+  .snitch-scroll-btn {
+    right: 12px;
+    bottom: 16px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .snitch-progress-ring {
+    width: 62px;
+    height: 62px;
+  }
+
+  .snitch-ball-wrap {
+    width: 48px;
+    height: 48px;
+  }
+
+  .snitch-ball-img {
+    width: 50px;
   }
 
   .snitch-tooltip {
